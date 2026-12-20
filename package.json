@@ -1,0 +1,19 @@
+{
+  "name": "recovery-investigator",
+  "version": "1.0.0",
+  "description": "Investigate lost acknowledgements and retry windows with Omega",
+  "scripts": {
+    "test": "node --test",
+    "start": "node shift.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@future-agi/omega-core": "1.0.1",
+    "@future-agi/omega-memory": "1.0.1",
+    "@future-agi/omega-sdk": "1.0.1"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}
