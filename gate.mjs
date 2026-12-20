@@ -4,7 +4,7 @@ import {mkdirSync} from 'node:fs';
 import {atomic} from './storage.mjs';
 
 const project='NIKO455_recovery-investigator';
-const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const head=execFileSync('/usr/bin/git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const harness=await defineHarness({name:'release-review',rootDir:'.omega/gate'}).start();
 
 async function get(endpoint) {

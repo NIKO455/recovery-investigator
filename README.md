@@ -57,4 +57,4 @@ Tirion with GPT-5.4 built the original simulator and regression suite and provid
 
 ## Release check
 
-Run `node gate.mjs` after pushing main. The Omega gatekeeper reads public SonarQube Cloud results, matches the analyzed revision to local HEAD and blocks the evidence handoff on stale, unavailable or non-passing results. Review the local decision in `.private/sonar.json` for any failed conditions or open issues. The command has no permission to modify the gate or the source tree. Use `node verify.mjs && node gate.mjs` before publishing a completed overnight log and recheck the final revision after pushing it.
+On Linux with Git at `/usr/bin/git`, run `node gate.mjs` after pushing main. The Omega gatekeeper reads public SonarQube Cloud results, matches the analyzed revision to local HEAD and blocks the evidence handoff on stale, unavailable or non-passing results. Review the local decision in `.private/sonar.json` for any failed conditions or open issues. The command has no permission to modify the gate or the source tree. Use `node verify.mjs && node gate.mjs` before publishing a completed overnight log and recheck the final revision after pushing it.
