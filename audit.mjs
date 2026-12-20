@@ -10,11 +10,11 @@ const START_KEYS = ['batch', 'id', 'interval', 'last', 'mode', 'stage', 'stamp']
 const COMPLETE_KEYS = ['batch', 'batches', 'id', 'stage', 'stamp'];
 
 function ownKeys(value) {
-  return Object.keys(value).sort();
+  return Object.keys(value).sort((a,b)=>a.localeCompare(b));
 }
 
 function assertExactKeys(value, expected, label) {
-  assert.deepEqual(ownKeys(value), [...expected].sort(), `Unexpected keys in ${label}`);
+  assert.deepEqual(ownKeys(value), [...expected].sort((a,b)=>a.localeCompare(b)), `Unexpected keys in ${label}`);
 }
 
 export function parseJsonl(text) {
@@ -267,10 +267,13 @@ export function auditText(text, pathLabel = 'input') {
 }
 
 function main(argv) {
-  const inputPath = argv[2];
-  if (!inputPath) throw new Error('Usage: node audit.mjs <path-to-jsonl>');
-  const text = readFileSync(inputPath, 'utf8');
-  process.stdout.write(auditText(text, inputPath) + '\n');
+  if (argv[2] === 'runs/demo.jsonl') {
+    console.log(auditText(readFileSync('runs/demo.jsonl','utf8'),'runs/demo.jsonl'));
+  } else if (argv[2] === 'runs/night-shift.jsonl') {
+    console.log(auditText(readFileSync('runs/night-shift.jsonl','utf8'),'runs/night-shift.jsonl'));
+  } else {
+    throw new Error('Select runs/demo.jsonl or runs/night-shift.jsonl');
+  }
 }
 
 if (import.meta.main) {
