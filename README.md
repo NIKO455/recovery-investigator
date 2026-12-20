@@ -54,3 +54,7 @@ The worker exports UTC events to `runs/night-shift.jsonl` and a Markdown report 
 ## Tools and license
 
 Tirion with GPT-5.4 built the original simulator and regression suite and provides overnight triage. OpenAI Codex helped design and refine the engine, build the Omega integration, tests, report and verification, and prepare the repository and demo. Future AGI Omega runs the agent processes. SonarQube Cloud analyzes main with its existing gate. Code is licensed under MIT.
+
+## Release check
+
+Run `node gate.mjs` after pushing main. The Omega gatekeeper reads public SonarQube Cloud results, matches the analyzed revision to local HEAD and blocks the evidence handoff on stale, unavailable or non-passing results. Review the local decision in `.private/sonar.json` for any failed conditions or open issues. The command has no permission to modify the gate or the source tree. Use `node verify.mjs && node gate.mjs` before publishing a completed overnight log and recheck the final revision after pushing it.
